@@ -25,6 +25,7 @@ export default class IdempotencyInterceptor implements NestInterceptor {
       if (idempotencyKey) {
         const idempotencyModel = await this.idempotencyRepository.findIdempotencyResponse(idempotencyKey);
         const ttl = this.idempotencyService.getTTL(context.getHandler());
+
         if (idempotencyModel) {
           const { status, statusCode, response } = idempotencyModel;
           if (status === REQUEST_HANDLING_STATUS.IN_PROGRESS) {

@@ -21,16 +21,32 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
-    "types": ["jest", "node", "multer", "express"],
+    "types": [
+      "jest",
+      "node",
+      "multer",
+      "express"
+    ],
     "paths": {
-      "@share/*": ["apps/share/*"],
-      "@modules/*": ["apps/modules/*"]
+      "@modules/*": [
+        "apps/modules/*"
+      ],
+      "@share/*": [
+        "apps/share/*"
+      ],
+      "@private/*": [
+        "apps/private/*"
+      ],
     },
     "typeRoots": [
       "./node_modules/@types",
       "types.d.ts"
-    ],
+    ]
   },
-  "assets": [{ "include": "**/*.hbs" }],
+  "assets": [
+    {
+      "include": "**/*.hbs"
+    }
+  ],
   "watchAssets": true
 }

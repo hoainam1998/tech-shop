@@ -1,8 +1,10 @@
-import { IsString, IsDefined, IsOptional, IsBoolean } from 'class-validator';
+import { IsString, IsDefined, IsOptional, IsBoolean, Matches } from 'class-validator';
+import constants from '@share/constants';
 
 export class CreateCategory {
   @IsDefined()
   @IsString()
+  @Matches(constants.NAME_REGEX_PATTERN)
   name!: string;
 }
 

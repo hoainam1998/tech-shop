@@ -104,7 +104,7 @@ describe(createDescribeTest(HTTP_METHOD.POST, createCategoryUrl), () => {
       .attach('icon', getStaticFile('test-image.svg'))
       .expect(HttpStatus.INTERNAL_SERVER_ERROR)
       .expect('Content-Type', /application\/json/)
-      .expect(createMessages(new InternalServerErrorException().message));
+      .expect(createMessages(messages.COMMON.SERVER_ERROR));
     expect(createCategory).toHaveBeenCalledTimes(1);
     expect(createCategory).toHaveBeenCalledWith(categoryBody);
     expect(send).toHaveBeenCalledTimes(1);
@@ -233,7 +233,7 @@ describe(createDescribeTest(HTTP_METHOD.POST, createCategoryUrl), () => {
       .attach('icon', getStaticFile('test-image.svg'))
       .expect(HttpStatus.INTERNAL_SERVER_ERROR)
       .expect('Content-Type', /application\/json/)
-      .expect(createMessages(serverError.message));
+      .expect(createMessages(messages.COMMON.SERVER_ERROR));
     expect(createCategory).toHaveBeenCalledTimes(1);
     expect(createCategory).toHaveBeenCalledWith(categoryBody);
     expect(send).toHaveBeenCalledTimes(1);
