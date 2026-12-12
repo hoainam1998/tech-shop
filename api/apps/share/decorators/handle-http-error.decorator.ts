@@ -35,7 +35,7 @@ export default function (target: any, propertyName: string, descriptor: TypedPro
                 } else if (error.message.includes('Connection closed')) {
                   throw new BadRequestException(createMessage(`${error.message}!`));
                 } else {
-                  throw new InternalServerErrorException();
+                  throw new InternalServerErrorException(createMessage(messages.COMMON.SERVER_ERROR));
                 }
             }
           }),

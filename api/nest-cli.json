@@ -37,6 +37,15 @@
         "tsConfigPath": "apps/event-source-recovery/tsconfig.app.json"
       }
     },
+    "private": {
+      "type": "application",
+      "root": "apps/private",
+      "entryFile": "main",
+      "sourceRoot": "apps/private/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/private/tsconfig.app.json"
+      }
+    },
     "product": {
       "type": "application",
       "root": "apps/modules/product",

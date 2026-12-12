@@ -1,7 +1,8 @@
-import { Catch, BadRequestException, HttpException } from '@nestjs/common';
+import { Catch, HttpException, InternalServerErrorException } from '@nestjs/common';
 import { BaseRpcExceptionFilter, RpcException } from '@nestjs/microservices';
 import { Observable, throwError } from 'rxjs';
 import { createMessage } from '@share/utils';
+import messages from '@share/constants/messages';
 
 @Catch()
 export default class RpcExceptionsFilter extends BaseRpcExceptionFilter {
@@ -17,12 +18,8 @@ export default class RpcExceptionsFilter extends BaseRpcExceptionFilter {
       errorPayload = exception;
     }
     // Case 3: Exception is normal error.
-    else if (exception instanceof Error) {
-      errorPayload = new BadRequestException(createMessage(exception.message));
-    }
-    // Case 4: Exception is anything else.
     else {
-      errorPayload = new BadRequestException(exception);
+      errorPayload = new InternalServerErrorException(createMessage(messages.COMMON.SERVER_ERROR));
     }
 
     const rpcError = new RpcException(errorPayload);

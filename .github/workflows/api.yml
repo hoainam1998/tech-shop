@@ -62,7 +62,7 @@ jobs:
           echo "EVENT_SOURCE_DATABASE_URL=${{ secrets.EVENT_SOURCE_DATABASE_URL }}" >> .env
           echo "DATABASE_QUERY_TIMEOUT=${{ secrets.DATABASE_QUERY_TIMEOUT }}" >> .env
 
-      # Step 4: Install dependencies ignoring optionalDependencies.
+      # Step 4: Install dependencies.
       - name: Install Dependencies
         run: npm ci
 

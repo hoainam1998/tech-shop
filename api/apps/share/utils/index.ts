@@ -4,6 +4,7 @@ import { convertFileToBase64, pathJoin, getAssetPath, getImagesAssetPath, getMai
 import { createMessage, createMessages } from './message';
 import { formatCurrentDateTime, formatSpecificDateTime } from './date-time';
 import { checkValueInRange, isValidTimeout } from './validator';
+import buildSwagger from './swagger';
 
 /**
  * Get all errors message.
@@ -50,4 +51,5 @@ export {
   handleValidateException,
   checkValueInRange,
   isValidTimeout,
+  buildSwagger,
 };
