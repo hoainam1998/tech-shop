@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src"],
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@api/*": ["./src/api/*"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@store": ["./src/store/index.ts"],
+      "@router/*": ["./src/router/*"],
+      "@views/*": ["./src/views/*"],
+      "@layout/*": ["./src/layout/*"],
+      "@components/*": ["./src/components/*"],
+      "@utils": ["./src/utils/index.ts"],
+      "@interfaces": ["./src/interfaces"],
+      "@constants": ["./src/constants.ts"],
+      "@contexts": ["./src/contexts/index.ts"],
+      "@enums": ["./src/enums.ts"]
+    }
+  }
+}

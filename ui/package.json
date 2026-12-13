@@ -1,0 +1,82 @@
+{
+  "name": "ui",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "admin": "webpack serve --config build/webpack.dev.js --env source=admin --entry ./apps/admin/src/main.tsx",
+    "admin:build": "webpack --config build/webpack.prod.js --env source=admin --entry ./apps/admin/src/main.tsx",
+    "lint": "pnpm eslint ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.16.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.16.1",
+  "devDependencies": {
+    "@babel/preset-env": "^8.0.7",
+    "@babel/preset-react": "^8.0.1",
+    "@babel/preset-typescript": "^8.0.7",
+    "@eslint/js": "^10.0.1",
+    "@pmmmwh/react-refresh-webpack-plugin": "^0.6.3",
+    "@soda/friendly-errors-webpack-plugin": "^1.8.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/sanitize-html": "^2.16.2",
+    "babel-loader": "^10.1.1",
+    "babel-plugin-jsx-remove-data-test-id": "^3.0.0",
+    "css-loader": "^7.1.5",
+    "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "eslint-webpack-plugin": "^6.0.0",
+    "globals": "^17.14.0",
+    "html-webpack-plugin": "^5.6.8",
+    "mini-css-extract-plugin": "^2.10.2",
+    "mini-svg-data-uri": "^1.4.4",
+    "node-notifier": "^12.1.0",
+    "portfinder": "^1.0.38",
+    "prettier": "^3.9.10",
+    "react-refresh": "^0.19.0",
+    "sass": "^1.107.1",
+    "sass-loader": "^17.1.0",
+    "style-loader": "^4.0.0",
+    "ts-loader": "9.5.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.1",
+    "webpack": "^5.112.2",
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.1.0",
+    "webpack-merge": "^6.0.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "typescript": "^5.0.0",
+      "react": "^19.3.1",
+      "react-dom": "^19.3.1"
+    }
+  },
+  "dependencies": {
+    "axios": "1.7.2",
+    "bootstrap": "^5.3.9",
+    "dotenv": "^18.0.10",
+    "immer": "^11.2.14",
+    "react": "19.3.1",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "19.3.1",
+    "react-router": "^8.5.2",
+    "sanitize-html": "^2.18.2",
+    "use-immer": "^0.11.0",
+    "uuid": "8.3.2",
+    "zod": "^4.6.7"
+  }
+}

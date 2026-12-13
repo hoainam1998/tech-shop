@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "@monorepo/errors": "workspace:*",
+    "@monorepo/types": "workspace:*",
+    "@monorepo/components": "workspace:*",
+    "@monorepo/helpers": "workspace:*",
+    "@monorepo/utils": "workspace:*",
+    "@monorepo/constants": "workspace:*",
+    "@monorepo/enums": "workspace:*",
+    "@monorepo/stores": "workspace:*",
+    "@monorepo/contexts": "workspace:*",
+    "@monorepo/storages": "workspace:*",
+    "@monorepo/axios": "workspace:*",
+    "@monorepo/decorators": "workspace:*"
+  }
+}

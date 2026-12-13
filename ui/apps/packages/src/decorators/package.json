@@ -1,0 +1,4 @@
+{
+  "name": "@monorepo/decorators",
+  "main": "./src/index.ts"
+}

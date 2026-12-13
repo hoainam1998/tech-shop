@@ -1,0 +1,4 @@
+{
+  "name": "@monorepo/contexts",
+  "main": "./src/index.ts"
+}

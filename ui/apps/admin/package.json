@@ -1,0 +1,24 @@
+{
+  "name": "tech shop admin",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "dependencies": {
+    "@monorepo/assets": "workspace:*",
+    "@monorepo/components": "workspace:*",
+    "@monorepo/constants": "workspace:*",
+    "@monorepo/enums": "workspace:*",
+    "@monorepo/errors": "workspace:*",
+    "@monorepo/helpers": "workspace:*",
+    "@monorepo/hooks": "workspace:*",
+    "@monorepo/contexts": "workspace:*",
+    "@monorepo/router": "workspace:*",
+    "@monorepo/types": "workspace:*",
+    "@monorepo/utils": "workspace:*",
+    "@monorepo/layout": "workspace:*",
+    "@monorepo/stores": "workspace:*",
+    "@monorepo/storages": "workspace:*",
+    "@monorepo/axios": "workspace:*"
+  },
+  "scripts": {}
+}

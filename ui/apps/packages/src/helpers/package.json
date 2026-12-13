@@ -1,0 +1,4 @@
+{
+  "name": "@monorepo/helpers",
+  "main": "./src/index.ts"
+}
