@@ -1,0 +1,4 @@
+{
+  "name": "@monorepo/hooks",
+  "main": "src/index.ts"
+}

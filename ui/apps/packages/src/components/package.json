@@ -1,0 +1,4 @@
+{
+  "name": "@monorepo/components",
+  "main": "src/index.ts"
+}

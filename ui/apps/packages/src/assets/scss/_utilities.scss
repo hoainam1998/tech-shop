@@ -1,0 +1,23 @@
+@use "./colors" as colors;
+
+$utilities: (
+  "bg-color": (
+    property: background-color,
+    class: "ts-bg",
+    values: (
+      primary: colors.$primary-color,
+    )
+  ),
+  "ts-width": (
+    property: width max-width,
+    class: "ts-w",
+    values: (
+      15: 15%,
+      16: 16%,
+      17: 17%,
+      18: 18%,
+      19: 19%,
+      20: 20%,
+    )
+  )
+);
