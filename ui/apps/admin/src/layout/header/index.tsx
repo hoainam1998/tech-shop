@@ -1,6 +1,6 @@
-import { memo } from 'react';
+import { memo, type JSX } from 'react';
 
-function Header() {
+function Header(): JSX.Element {
   return <header className="py-1 text-center text-white ts-bg-primary">header</header>;
 }
 
