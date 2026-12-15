@@ -10,7 +10,6 @@ class Storage<T> {
   private _name: string;
 
   constructor(name: string) {
-    console.log(constants.STORAGE_NAME_PATTERN.test(name), name);
     if (Environments.IsDevelopment) {
       if (!constants.STORAGE_NAME_PATTERN.test(name)) {
         throw storageNameInvalid;
