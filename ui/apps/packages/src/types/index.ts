@@ -1,7 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable no-unused-vars */
 import { type JSX } from 'react/jsx-runtime';
 import { type RouteProps } from 'react-router';
 import type { UUIDTypes } from 'uuid';
+import type { UseFormRegisterReturn } from 'react-hook-form';
+
+export type MakeOptional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
 
 export type BaseQueryParameter = {
   signal: AbortSignal;
@@ -31,7 +35,7 @@ export type RouteType = RouteProps & {
   isMenuItem?: boolean;
   icon?: any;
   id: UUIDTypes;
-  component: () => JSX.Element;
+  component: () => JSX.Element | null;
 };
 
 export type NavigateRouteType = {
@@ -55,3 +59,41 @@ export type UserLoggedType = {
 export type UserLoggedStoreType = Omit<UserLoggedType, 'apiKey'> & {
   genderPrefix: string;
 };
+
+type SizingPrefixType = 'md' | 'lg' | 'sm';
+
+type SizingType = { [key in SizingPrefixType]: number | string };
+
+export type InputPropsType = UseFormRegisterReturn & {
+  id: UUIDTypes;
+  type: string;
+  label: string;
+  errorMessage: string;
+  col: SizingType;
+  placeholder?: string;
+  multiple?: boolean;
+};
+
+export type FormRow = {
+  id: UUIDTypes;
+  rows: InputPropsType[];
+  className?: string;
+};
+
+export type OriginFormRow = Omit<FormRow, 'id' | 'rows'> & {
+  id?: FormRow['id'];
+  rows: MakeOptional<InputPropsType, 'id'>[];
+};
+
+type FormId = {
+  id: FormRow['id'];
+};
+
+export type FormIdGroup = FormId & {
+  rows: FormId[];
+};
+
+export type UseComponentMountPropsType = Partial<{
+  action: () => void;
+  cleanUp: () => void;
+}>;

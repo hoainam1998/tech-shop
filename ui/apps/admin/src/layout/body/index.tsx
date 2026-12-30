@@ -1,4 +1,4 @@
-import type { JSX } from 'react/jsx-runtime';
+import type { JSX } from 'react';
 import { Outlet } from 'react-router';
 import NavigateBar from '@components/navigate-bar';
 

@@ -8,6 +8,7 @@ module.exports = (source) => {
     '@store': pathJoin(src, 'store'),
     '@router': pathJoin(src, 'router'),
     '@components': pathJoin(src, 'components'),
+    '@services': pathJoin(src, 'services'),
     '@views': pathJoin(src, 'views'),
     '@layout': pathJoin(src, 'layout'),
     '@utils': pathJoin(src, 'utils', 'index'),

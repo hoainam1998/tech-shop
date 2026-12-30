@@ -1,0 +1,5 @@
+@import "@monorepo/assets/scss/sizing.scss";
+
+.operation-btn {
+  @include generate-utility-properties(width max-width, 100px)
+}

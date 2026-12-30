@@ -1,4 +1,4 @@
-import { type JSX, useMemo, Children, cloneElement, type ReactNode } from 'react';
+import { type JSX, useMemo, useState, Children, type ReactNode } from 'react';
 import { useAccordionButton } from 'react-bootstrap';
 import Accordion from 'react-bootstrap/Accordion';
 import Card from 'react-bootstrap/Card';
@@ -34,6 +34,7 @@ type AccordionPropsType = {
 function Item({ children, eventKey, className }: AccordionItemPropsType): JSX.Element | null {
   let header: JSX.Element | null = null;
   let body: JSX.Element | null = null;
+  const [alwayOpen, setAlwayOpen] = useState<boolean>(false);
 
   Children.forEach(children, (child) => {
     switch (child.type.name) {
@@ -54,7 +55,9 @@ function Item({ children, eventKey, className }: AccordionItemPropsType): JSX.El
 
   const decoratedOnClick = useAccordionButton(eventKey, () => {
     if (handleToggle) {
-      handleToggle(eventKey, activeEventKey !== eventKey);
+      if (!alwayOpen) {
+        handleToggle(eventKey, activeEventKey !== eventKey);
+      }
     }
   });
 
@@ -63,7 +66,8 @@ function Item({ children, eventKey, className }: AccordionItemPropsType): JSX.El
   }
 
   return (
-    <AccordionActionContext.Provider value={decoratedOnClick}>
+    <AccordionActionContext.Provider
+      value={{ handleToggle: decoratedOnClick, setAlwayOpen, alwayOpen }}>
       <Card className={clsx(className, 'border-main border-2 overflow-hidden')}>
         <Card.Header
           className={clsx(isCurrentEventKey && 'border-bottom border-main', 'px-0 py-0')}>
@@ -78,11 +82,14 @@ function Item({ children, eventKey, className }: AccordionItemPropsType): JSX.El
 }
 
 function AccordionItemHeader({ children, isActive }): JSX.Element {
-  const handleToggle = useAccordionActionContext();
+  const { handleToggle, alwayOpen } = useAccordionActionContext();
+
   const onToggle = useEventHandler(
     (e) => {
       if (handleToggle) {
-        handleToggle(e);
+        if (alwayOpen === false) {
+          handleToggle(e);
+        }
       }
     },
     [handleToggle],
@@ -93,7 +100,7 @@ function AccordionItemHeader({ children, isActive }): JSX.Element {
       role="button"
       className={clsx(
         'py-2 px-3 overflow-hidden',
-        isActive ? 'ts-bg-primary text-white' : 'bg-body-secondary',
+        isActive ? 'bg-main text-white' : 'bg-body-secondary',
       )}
       onClick={onToggle}>
       {children}
@@ -110,14 +117,11 @@ function Body({ children }: AccordionBodyPropsType): ReactNode {
 }
 
 function AccordionGroup({ children, activeKey, onToggle }: AccordionPropsType): JSX.Element {
-  const itemCount = Children.count(children);
-  const items = Children.map(children, (child, index) => {
-    return index === itemCount - 1 ? child : cloneElement(child, { className: 'mb-1' });
-  });
-
   return (
     <AccordionToggleContext.Provider value={onToggle}>
-      <Accordion defaultActiveKey={activeKey}>{items}</Accordion>
+      <Accordion className="accordion" defaultActiveKey={activeKey}>
+        {children}
+      </Accordion>
     </AccordionToggleContext.Provider>
   );
 }

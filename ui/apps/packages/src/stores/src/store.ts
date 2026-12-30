@@ -1,3 +1,7 @@
+import { produce } from 'immer';
+import { isPlain } from '@monorepo/utils';
+import { isNotPlainData } from '@monorepo/errors';
+
 type ListenerType = () => void;
 
 /**
@@ -17,7 +21,16 @@ class Store<T> {
   }
 
   set CurrentStore(data: T) {
-    this._currentStore = data;
+    if (isPlain(data)) {
+      this._currentStore = data;
+      this.emitChange();
+    } else {
+      throw isNotPlainData;
+    }
+  }
+
+  protected produce(producer: (draft: T) => void): void {
+    this.CurrentStore = produce(this.CurrentStore, producer);
   }
 
   /**

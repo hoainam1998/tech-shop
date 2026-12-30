@@ -7,11 +7,11 @@ type Item<T> = T & {
 
 type ListProps<T> = {
   items: Item<T>[];
-  renderItem: (item: T) => JSX.Element;
+  renderItem: (item: T, index?: number) => JSX.Element;
 };
 
 function List<T>({ items, renderItem }: ListProps<T>): JSX.Element {
-  return <>{items.map((item) => renderItem(item))}</>;
+  return <>{items.map((item, index) => renderItem(item, index))}</>;
 }
 
 export default List;

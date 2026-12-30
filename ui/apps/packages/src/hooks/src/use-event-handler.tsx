@@ -1,7 +1,8 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/use-memo */
 import { useCallback, type DependencyList } from 'react';
 
-type EventHandlerType = React.EventHandler<React.SyntheticEvent>;
+export type EventHandlerType = (event: React.SyntheticEvent<Element, Event>, rest: unknown) => void;
 
 /**
  * Customizing event handler to void event lift to parent or run default behavior.
@@ -13,9 +14,9 @@ export default function useEventHandler(
   eventHandler: EventHandlerType,
   dependencies: DependencyList,
 ) {
-  return useCallback((e: React.SyntheticEvent<Element, Event>): void => {
+  return useCallback((e: React.SyntheticEvent<Element, Event>, rest?: unknown): void => {
     e.preventDefault();
     e.stopPropagation();
-    eventHandler(e);
+    eventHandler(e, rest);
   }, dependencies);
 }
