@@ -25,7 +25,6 @@ export default defineConfig([
     },
     rules: {
       'prettier/prettier': 'error',
-      'react-hooks/exhaustive-deps': 'off',
       semi: 'error',
       'max-len': [2, 120, 2],
       'no-console': 'off',

@@ -1,0 +1,39 @@
+@import "@monorepo/assets/scss/grid.scss";
+@import "@monorepo/assets/scss/sizing.scss";
+
+.upload-image-background {
+  --upload-image-height: 300px;
+  min-height: var(--upload-image-height);;
+  height: var(--upload-image-height);
+  min-width: 100px;
+
+  .image {
+    --percentage-by-container: 85;
+    --image-height: calc(var(--upload-image-height) * var(--percentage-by-container) / 100);
+    @include generate-utility-properties(height max-height, var(--image-height));
+  }
+
+  &::before {
+    content: '';
+    background-image: url('@monorepo/assets/images/picture.png');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    opacity: .5;
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.del-image-button {
+  @include generate-utility-properties(height max-height width max-width, 30px);
+}
+
+.upload-image {
+  @include grid-auto-fit-repeat(260px);
+}

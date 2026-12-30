@@ -12,6 +12,7 @@
     "@monorepo/storages": "workspace:*",
     "@monorepo/axios": "workspace:*",
     "@monorepo/decorators": "workspace:*",
-    "@monorepo/hooks": "workspace:*"
+    "@monorepo/hooks": "workspace:*",
+    "@monorepo/assets": "workspace:*"
   }
 }

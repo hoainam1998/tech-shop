@@ -6,6 +6,11 @@ import {
   AccordionToggleContext,
   AccordionActionContext,
 } from './accordion-action';
+import FormProvider, {
+  useFormContext,
+  useFormActionContext,
+  type FormProviderRefType,
+} from './form';
 
 export {
   UserProvider,
@@ -16,4 +21,8 @@ export {
   useAccordionActionContext,
   useAccordionToggleContext,
   useAccordionContext,
+  FormProvider,
+  useFormContext,
+  useFormActionContext,
+  type FormProviderRefType,
 };

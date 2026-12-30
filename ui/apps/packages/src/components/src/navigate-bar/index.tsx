@@ -11,7 +11,7 @@ function NavigateBar({ items }: NavigateBarProps): JSX.Element {
   return (
     <Breadcrumb
       listProps={{
-        className: 'py-1 bg-white m-0',
+        className: 'navigate-bar py-1 bg-white m-0',
       }}>
       <List<NavigateRouteType>
         items={items}

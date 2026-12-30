@@ -4,13 +4,14 @@ import Menu from '@layout/menu';
 import Body from '@layout/body';
 import Header from '@layout/header';
 import PersonalBox from '@layout/personal-box';
+import './style.scss';
 
 function Home(): JSX.Element {
   return (
     <section className="d-flex flex-column vh-100">
       <Header />
       <section className="d-flex flex-fill">
-        <div className="d-flex flex-column justify-content-between ts-w-17 px-2 pt-2 gap-2">
+        <div className="side-menu d-flex flex-column justify-content-between px-2 pt-2 gap-2">
           <Menu className="flex-fill" />
           <PersonalBox />
         </div>

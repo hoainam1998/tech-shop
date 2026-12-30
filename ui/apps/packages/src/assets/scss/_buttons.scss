@@ -1,0 +1,20 @@
+@use './colors' as colors;
+
+@mixin button-generate($color) {
+  @include button-variant(
+    $background: $color,
+    $border: $color,
+    $color: $white,
+    $hover-background: #{shade-color($color, 10%)},
+    $hover-border: $color,
+    $hover-color: $white,
+  );
+}
+
+.btn-save {
+  @include button-generate(colors.$save-color);
+}
+
+.btn-main {
+  @include button-generate(colors.$primary-color);
+}

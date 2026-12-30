@@ -1,8 +1,8 @@
 import { memo, type JSX } from 'react';
 import Image from 'react-bootstrap/Image';
-import Button from 'react-bootstrap/Button';
-import { useUser } from '@contexts';
+import { Button } from '@monorepo/components';
 import { useEventHandler } from '@monorepo/hooks';
+import { useUser } from '@contexts';
 
 function PersonalBox(): JSX.Element | null {
   const user = useUser();
@@ -43,10 +43,10 @@ function PersonalBox(): JSX.Element | null {
           </ul>
         </div>
         <div className="border-top border-black border-2 pt-2 d-flex justify-content-between">
-          <Button variant="light" size="sm" onClick={logout}>
+          <Button variant="light" onClick={logout}>
             Logout
           </Button>
-          <Button className="ts-bg-primary border-0" size="sm" onClick={navigatingPersonal}>
+          <Button variant="main" className="border-0" onClick={navigatingPersonal}>
             Personal
           </Button>
         </div>

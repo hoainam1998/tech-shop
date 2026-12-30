@@ -1,5 +1,6 @@
-import { useCallback, useState, useEffect } from 'react';
+import { useCallback, useState } from 'react';
 import type { AbortRequestHookReturnType } from '@monorepo/types';
+import { v4 as uuid } from 'uuid';
 
 const aborts = new Map<number, () => void>();
 
@@ -25,7 +26,7 @@ export const abortAll = (): void => {
  * @returns Return a controller and abort function attach with it.
  */
 export default function useAbortRequest(): AbortRequestHookReturnType {
-  const abortId = new Date().getTime();
+  const abortId = uuid();
   const [controller] = useState(() => new AbortController());
 
   const abort = useCallback(() => {
@@ -33,11 +34,9 @@ export default function useAbortRequest(): AbortRequestHookReturnType {
     if (aborts.has(abortId)) {
       aborts.delete(abortId);
     }
-  }, [controller]);
+  }, [controller, abortId]);
 
-  useEffect(() => {
-    aborts.set(abortId, abort);
-  }, []);
+  aborts.set(abortId, abort);
 
   return {
     controller,

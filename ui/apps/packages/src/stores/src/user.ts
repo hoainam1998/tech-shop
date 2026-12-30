@@ -1,8 +1,8 @@
 import { v4 as uuidv4 } from 'uuid';
-import Store from './store';
 import type { UserLoggedType, UserLoggedStoreType } from '@monorepo/types';
 import { SEX } from '@monorepo/enums';
 import { UserStorage } from '@monorepo/storages';
+import Store from './store';
 
 const dummyUser: UserLoggedType = {
   userId: uuidv4(),

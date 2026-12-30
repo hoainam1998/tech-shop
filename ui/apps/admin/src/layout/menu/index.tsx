@@ -1,4 +1,4 @@
-import type { JSX } from 'react/jsx-runtime';
+import type { JSX } from 'react';
 import { NavLink } from 'react-router';
 import { List } from '@monorepo/components';
 import { clsx } from '@utils';
@@ -11,7 +11,7 @@ const DEFAULT_PATH: string = `/${home}`;
 /**
  * Render menu list.
  * @param {RouteType[]} menus - The routes navigate.
- * @returns {JSX.Element} - The menu list.
+ * @returns {JSX.Element} The menu list.
  */
 const renderList = (menus: RouteType[]): JSX.Element => {
   return (
@@ -30,7 +30,7 @@ const renderList = (menus: RouteType[]): JSX.Element => {
                   className={({ isActive }) =>
                     clsx(
                       isActive
-                        ? 'ts-bg-primary text-white border border-2 rounded-2 border-white overflow-hidden'
+                        ? 'bg-main text-white border border-2 rounded-2 border-white overflow-hidden'
                         : 'text-black',
                       'py-1 px-2 text-decoration-none d-flex align-items-center text-capitalize',
                     )

@@ -1,0 +1,5 @@
+@mixin generate-utility-properties($properties, $value) {
+  @each $property in $properties {
+    #{$property}: $value;
+  }
+}

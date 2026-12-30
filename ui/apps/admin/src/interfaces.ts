@@ -9,6 +9,12 @@ import type {
   UserLoggedType,
 } from '@monorepo/types';
 
+type CategoryItemType = {
+  id: string;
+  name: string;
+  avatar: string;
+};
+
 export type {
   BaseQueryParameter,
   RequestPayloadType,
@@ -18,4 +24,5 @@ export type {
   RouteType,
   NavigateRouteType,
   UserLoggedType,
+  CategoryItemType,
 };
